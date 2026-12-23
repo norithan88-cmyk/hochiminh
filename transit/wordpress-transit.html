@@ -1,0 +1,132 @@
+<!-- ホーチミンナビ 交通便利帳 v1.0 / SWELL カスタムHTML用。既存TOPは置き換えず追加する。 -->
+<section id="hcm-transit" lang="ja" aria-label="ホーチミン交通便利帳">
+<style>
+#hcm-transit{--ink:#153b43;--green:#08796c;--line:#d5e2df;--soft:#edf7f4;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;font:inherit;line-height:1.6;margin:24px auto;max-width:1040px;box-sizing:border-box}
+#hcm-transit *{box-sizing:border-box}#hcm-transit .ht-head{padding:26px clamp(16px,4vw,36px);background:#123e42;color:white}#hcm-transit .ht-head p{margin:0;font-size:.84rem;color:#b9e3d9}#hcm-transit .ht-head h2{font-size:clamp(23px,4vw,32px);line-height:1.25;margin:7px 0 12px;background:none;border:0;padding:0;color:white}#hcm-transit .ht-head h2:before,#hcm-transit .ht-head h2:after{display:none}
+#hcm-transit .ht-inner{padding:clamp(14px,3vw,28px)}#hcm-transit .ht-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#hcm-transit label{display:block;font-weight:700;font-size:.88rem}#hcm-transit select,#hcm-transit input{width:100%;min-width:0;border:1px solid #a9c3bf;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:10px;margin:4px 0 0;min-height:45px}#hcm-transit button,#hcm-transit .ht-btn{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);background:white;text-decoration:none;display:inline-block;text-align:center;font-weight:700;line-height:1.4}#hcm-transit button:hover,#hcm-transit .ht-btn:hover{background:var(--soft)}#hcm-transit button:focus-visible,#hcm-transit a:focus-visible,#hcm-transit input:focus-visible,#hcm-transit select:focus-visible{outline:3px solid #e1a535;outline-offset:2px}#hcm-transit .ht-primary{background:var(--green);color:#fff;border-color:var(--green)}#hcm-transit .ht-primary:hover{background:#076256}
+#hcm-transit .ht-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}#hcm-transit .ht-actions .ht-primary{flex:1}#hcm-transit .ht-examples{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 20px}#hcm-transit .ht-examples button{font-size:.8rem;font-weight:500;padding:8px 10px}#hcm-transit .ht-small{font-size:.81rem;color:#4e686e;margin:8px 0}#hcm-transit .ht-card{border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;background:white}#hcm-transit .ht-card h3{font-size:1.06rem;margin:0 0 6px;padding:0;background:none;border:0;color:var(--ink)}#hcm-transit .ht-card h3:before,#hcm-transit .ht-card h3:after{display:none}#hcm-transit .ht-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}#hcm-transit .ht-tag{color:#1f635c;background:var(--soft);font-size:.75rem;font-weight:bold;border-radius:7px;padding:4px 8px}#hcm-transit .ht-cost{font-size:1.15rem;font-weight:800;color:var(--green);margin:4px 0}#hcm-transit .ht-legs{border-left:3px solid #7fbbb2;padding-left:12px;margin:12px 0}#hcm-transit .ht-leg{padding:9px 0;border-bottom:1px solid var(--line)}#hcm-transit .ht-leg:last-child{border:0}#hcm-transit .ht-leg a,#hcm-transit .ht-source a{color:#076d69;text-decoration:underline}#hcm-transit .ht-leg small{display:block;color:#4e686e}#hcm-transit .ht-notice{background:#fff7df;color:#664d1c;border-radius:10px;padding:12px;font-size:.82rem;margin:12px 0}#hcm-transit .ht-comparison{background:#f1f7f6;border-radius:14px;padding:14px;margin-top:14px}#hcm-transit .ht-comparison h3{margin:0 0 8px;font-size:1.1rem;padding:0;border:0;background:none}#hcm-transit .ht-comparison h3:before,#hcm-transit .ht-comparison h3:after{display:none}#hcm-transit .ht-price-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}#hcm-transit .ht-price-row:last-child{border:0}#hcm-transit .ht-price-row strong{display:block}#hcm-transit .ht-price-row .ht-right{text-align:right;min-width:110px}#hcm-transit details{margin:16px 0 0}#hcm-transit summary{cursor:pointer;font-weight:bold}#hcm-transit .ht-stations{list-style:none;padding:0;margin:8px 0;border-left:3px solid #1581b5}#hcm-transit .ht-stations li{margin:0;padding:5px 10px;list-style:none}#hcm-transit .ht-stations li:before{content:"●";color:#1581b5;font-size:.7rem;margin-right:8px}#hcm-transit .ht-source{font-size:.78rem;color:#4e686e;overflow-wrap:anywhere}#hcm-transit .ht-status{font-size:.85rem;color:#4e686e;min-height:22px}#hcm-transit [hidden]{display:none!important}@media(max-width:560px){#hcm-transit .ht-grid{grid-template-columns:1fr}#hcm-transit .ht-price-row{align-items:flex-start}#hcm-transit .ht-actions .ht-primary{flex-basis:100%}}
+</style>
+<header class="ht-head"><p>HO CHI MINH CITY TRANSIT</p><h2>まちの交通便利帳</h2><div>バス・メトロ・Grabを、人数に合わせて比較。</div></header>
+<div class="ht-inner">
+<div class="ht-grid">
+<label>出発地（乗り場・駅）<select data-ht="from"></select></label>
+<label>目的地（乗り場・駅）<select data-ht="to"></select></label>
+<label>人数<select data-ht="people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>交通手段<select data-ht="mode"><option value="all">すべて比較</option><option value="bus">バスだけ</option><option value="combined">バス＋メトロ</option><option value="metro">メトロだけ</option><option value="grab">Grabだけ</option></select></label>
+<label>荷物<select data-ht="bags"><option value="light">少なめ</option><option value="large">大型荷物あり</option></select></label>
+<label>並べ替え<select data-ht="sort"><option value="transfer">乗り換えが少ない順</option><option value="fare">参考運賃が安い順</option></select></label>
+</div>
+<div class="ht-actions"><button type="button" data-ht="swap">⇄ 出発・到着を入れ替え</button><button type="button" class="ht-primary" data-ht="search">登録経路を検索 →</button></div>
+<div class="ht-examples"><button type="button" data-example="airport,m6">空港 → タオディエン駅</button><button type="button" data-example="rail,m1">サイゴン駅 → ベンタイン駅</button><button type="button" data-example="m1,m14">ベンタイン → スオイティエン</button></div>
+<div class="ht-status" data-ht="status" role="status" aria-live="polite"></div>
+<div data-ht="results"></div>
+<div class="ht-actions"><a class="ht-btn" data-ht="maps" target="_blank" rel="noopener">Googleマップで交通経路を確認 ↗</a><a class="ht-btn" href="https://multigo.golabs.vn/en/faq/" target="_blank" rel="noopener">交通公式アプリ MultiGo ↗</a></div>
+<details data-ht="grabPanel" open>
+<summary>Grab料金を試算する（1〜6人の合計）</summary>
+<p class="ht-small">道路距離と所要時間をGoogleマップで確認し、入力してください。未入力時は料金を推測しません。</p>
+<a class="ht-btn" data-ht="roadmap" target="_blank" rel="noopener">車の経路・時間を見る ↗</a>
+<div class="ht-grid" style="margin-top:12px">
+<label>道路距離（km）<input type="number" min="0.1" max="50" step="0.1" inputmode="decimal" placeholder="例：8" data-ht="km"></label>
+<label>車での移動時間（分）<input type="number" min="1" max="240" step="1" inputmode="numeric" placeholder="例：30" data-ht="mins"></label>
+<label>日本円換算（1万₫＝何円）・任意<input type="number" min="1" max="1000" step="0.01" placeholder="実際のレートを入力" data-ht="yen"></label></div>
+<div class="ht-comparison" data-ht="prices" aria-live="polite"><p>道路距離・時間を入力すると試算します。</p></div>
+<p class="ht-small">Grab公式の2026年11月料金表に基づく参考試算。配車待ち、混雑による価格変動、プラットフォーム料、空港・高速道路などの追加料金は含みません。実際の金額・乗車定員はGrabアプリで確認してください。</p>
+<a class="ht-btn" href="https://www.grab.com/vn/en/" target="_blank" rel="noopener">Grab公式 ↗</a>
+</details>
+<details><summary>メトロ1号線・全14駅</summary><ol class="ht-stations" data-ht="stations"></ol></details>
+<details class="ht-source"><summary>データの出典・対応範囲</summary>
+<p>データ確認日：2026年12月24日。第1版はメトロ全14駅と公示された一部のバス路線・端点のみです。バスの全停留所、乗降位置、曜日別運行、最新時刻・運休・実際の徒歩接続は未収録です。検索されない経路は「運行なし」を意味しません。</p>
+<ul><li><a href="https://tphcm.cdnchinhphu.vn/document/2026/10/6/092026nq-hdnd-17912532326461067203155.pdf#page=8" target="_blank" rel="noopener">ホーチミン市公報 09/2026：バス路線・無料化対象</a>（2026年8月公報）</li><li><a href="https://www.hcmcpv.org.vn//tin-tuc/tim-kiem/mien-phi-ve-xe-buyt-tao-cu-hich-cho-giao-thong-cong-cong-tai-tp-ho-chi-minh-1491946052" target="_blank" rel="noopener">市の無料バス政策（2026年末まで）</a></li><li><a href="https://hurc.vn/app" target="_blank" rel="noopener">メトロ公式アプリ</a> / <a href="https://hcmcpv.org.vn/tin-tuc/tim-kiem/t%C3%B9-ngay-21-1-2025-metro-s%C3%B3-1-ch%C3%ADnh-th%C3%BAc-thu-ph%C3%AD-voi-nhieu-loai-ve-va-phuong-thuc-thanh-toan-l-1491933370" target="_blank" rel="noopener">市発表のメトロ運賃</a> / <a href="https://mrtdi.com/en/ho-chi-minh-metro-map" target="_blank" rel="noopener">駅順の照合</a></li><li><a href="https://www.grab.com/vn/en/blog/driver/thongtindichvu/" target="_blank" rel="noopener">Grab公式・2026年11月料金表</a></li></ul>
+</details>
+</div>
+<script>
+(function(){
+"use strict";
+const root=document.getElementById("hcm-transit");
+if(!root || root.dataset.ready)return;root.dataset.ready="1";
+const $=n=>root.querySelector('[data-ht="'+n+'"]');
+const metro=[
+["ベンタイン","Bến Thành"],["市民劇場","Nhà hát Thành phố"],["バソン","Ba Son"],["ヴァンタイン公園","Công viên Văn Thánh"],["タンカン","Tân Cảng"],["タオディエン","Thảo Điền"],["アンフー","An Phú"],["ラックチエック","Rạch Chiếc"],["フオックロン","Phước Long"],["ビンタイ","Bình Thái"],["トゥードゥック","Thủ Đức"],["ハイテクパーク","Khu Công nghệ cao"],["国家大学","Đại học Quốc gia"],["スオイティエン","Bến xe Suối Tiên"]];
+const nodes={}; metro.forEach((s,i)=>nodes["m"+(i+1)]={ja:s[0]+"駅",vi:"Ga "+s[1],metro:i});
+Object.assign(nodes,{airport:{ja:"タンソンニャット空港",vi:"Sân bay Tân Sơn Nhất"},rail:{ja:"サイゴン鉄道駅（ホアフン）",vi:"Ga Sài Gòn"},vinhomes:{ja:"ヴィンホームズ・セントラルパーク",vi:"Vinhomes Central Park"},bank:{ja:"銀行大学",vi:"Trường Đại học Ngân hàng TP.HCM"}});
+// 公示の路線名で確認できる区間のみ。152は路線途中のベンタインで乗降。乗降位置・駅までの徒歩接続は地図・公式アプリで要確認。
+const bus=[["152","airport","m1"],["155","m1","m2"],["156","rail","m1"],["160","m4","vinhomes"],["168","bank","m11"]];
+const date=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});
+const today=date.year+"-"+date.month+"-"+date.day;
+const free=today>="2026-07-01"&&today<="2026-12-31";
+const rates={bike:[12273,4222,344],car:[28473,9818,442],large:[33382,12764,540]};
+const fare=(r,km,mins)=>Math.ceil((r[0]+Math.max(0,km-2)*r[1]+Math.max(0,mins*(km-2)/km)*r[2])/1000)*1000;
+const fmt=n=>Math.round(n).toLocaleString("ja-JP")+" ₫";
+function name(id){return nodes[id].ja+" / "+nodes[id].vi;}
+function mapQuery(id){return nodes[id].vi+", Ho Chi Minh City, Vietnam";}
+function directions(a,b,mode){return "https://www.google.com/maps/dir/?"+new URLSearchParams({api:"1",origin:mapQuery(a),destination:mapQuery(b),travelmode:mode});}
+function mapStop(id){return "https://www.google.com/maps/search/?"+new URLSearchParams({api:"1",query:mapQuery(id)});}
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;}
+function link(txt,url){const a=el("a",txt);a.href=url;a.target="_blank";a.rel="noopener";return a;}
+function edges(id){
+const out=[];if(Number.isInteger(nodes[id].metro))for(const key of Object.keys(nodes))if(key!==id&&Number.isInteger(nodes[key].metro))out.push({from:id,to:key,kind:"metro",line:"1"});
+for(const [line,a,b] of bus){if(a===id)out.push({from:a,to:b,kind:"bus",line});else if(b===id)out.push({from:b,to:a,kind:"bus",line});}return out;
+}
+function routes(a,b,mode){
+const result=[];
+function visit(id,legs,seen){
+if(id===b){const kinds=new Set(legs.map(l=>l.kind)),type=kinds.size===2?"combined":legs[0].kind;if(mode==="all"||mode===type)result.push({legs,type});return;}
+if(legs.length===3)return;
+for(const edge of edges(id)){if(seen.has(edge.to)||legs.some(l=>l.kind===edge.kind&&l.line===edge.line))continue;
+if(mode==="bus"&&edge.kind!=="bus"||mode==="metro"&&edge.kind!=="metro")continue;
+visit(edge.to,[...legs,edge],new Set([...seen,edge.to]));}
+}
+if(a!==b&&mode!=="grab")visit(a,[],new Set([a]));
+const byType=new Map();for(const r of result){const key=r.type;if(!byType.has(key))byType.set(key,[]);byType.get(key).push(r);}
+return [...byType.values()].flatMap(rs=>rs.sort((a,b)=>a.legs.length-b.legs.length).slice(0,3));
+}
+function cost(r){let min=0,max=0,unknown=false;for(const l of r.legs){if(l.kind==="metro"){min+=7000;max+=20000;}else if(!free)unknown=true;}return {min,max,unknown};}
+function money(lo,hi,p){const yl=Number($("yen").value);let s=fmt(lo*p)+(hi!==lo?"〜"+fmt(hi*p):"");if(yl>0&&yl<=1000)s+="（約"+Math.round(lo*p*yl/10000).toLocaleString("ja-JP")+(lo!==hi?"〜"+Math.round(hi*p*yl/10000).toLocaleString("ja-JP"):"")+"円）";return s;}
+function showLeg(l){
+const div=el("div",undefined,"ht-leg");div.append(el("strong",l.kind==="metro"?"メトロ1号線 → "+(nodes[l.to].metro>nodes[l.from].metro?metro[13][1]:metro[0][1])+" 方面":"バス "+l.line+"番（行先表示を現地確認）"));
+div.append(el("small","乗車："+name(l.from)),link("乗り場付近の地図 ↗",mapStop(l.from)),el("small","降車："+name(l.to)),link("降車場所付近の地図 ↗",mapStop(l.to)));
+if(l.kind==="metro"){
+const start=nodes[l.from].metro,end=nodes[l.to].metro;let list=metro.slice(Math.min(start,end),Math.max(start,end)+1);if(end<start)list=list.reverse();
+const d=el("details");d.append(el("summary",Math.abs(end-start)+"駅先・駅一覧"));const ol=el("ol",undefined,"ht-stations");list.forEach(s=>ol.append(el("li",s[0]+" / "+s[1])));d.append(ol);div.append(d);
+}
+const note=el("button","現地語で確認・コピー");note.type="button";note.addEventListener("click",()=>{const phrase="Cho tôi hỏi, "+(l.kind==="bus"?"xe buýt số "+l.line:"tàu metro này")+" có đến "+nodes[l.to].vi+" không?";const area=el("div",phrase,"ht-notice");note.after(area);note.disabled=true;if(navigator.clipboard)navigator.clipboard.writeText(phrase).catch(()=>{});});div.append(el("div"));div.append(note);
+return div;
+}
+let selected=null;
+function render(){
+const a=$("from").value,b=$("to").value,p=Number($("people").value),mode=$("mode").value;const target=$("results");target.replaceChildren();$("maps").href=directions(a,b,"transit");$("roadmap").href=directions(a,b,"driving");
+if(selected!==a+"|"+b){$("km").value="";$("mins").value="";selected=a+"|"+b;}
+if(a===b){$("status").textContent="出発地と目的地を別の場所にしてください。";$("maps").hidden=true;$("grabPanel").hidden=true;return;}
+$("maps").hidden=false;$("grabPanel").hidden=false;
+let options=routes(a,b,mode);if($("sort").value==="fare")options.sort((x,y)=>Number(cost(x).unknown)-Number(cost(y).unknown)||cost(x).min-cost(y).min||cost(x).max-cost(y).max||x.legs.length-y.legs.length);else options.sort((x,y)=>x.legs.length-y.legs.length);
+$("status").textContent=name(a)+" → "+name(b)+" ／ "+p+"人";
+if(mode!=="grab"&&!options.length)target.append(el("p","登録データではこの区間の経路を案内できません。GoogleマップまたはMultiGoで検索してください。","ht-notice"));
+for(const r of options){const c=cost(r),card=el("article",undefined,"ht-card"),tags=el("div",undefined,"ht-tags");tags.append(el("span",r.type==="combined"?"バス＋メトロ":r.type==="metro"?"メトロ":"路線バス","ht-tag"),el("span","乗換 "+(r.legs.length-1)+"回（目安）","ht-tag"));card.append(tags,el("h3",r.legs.map(l=>l.kind==="metro"?"メトロ1号線":l.line+"番").join(" → ")));
+card.append(el("div",c.unknown?(c.min?money(c.min,c.max,p)+" ＋ バス運賃未確認":"バス運賃未確認"):money(c.min,c.max,p)+" ／ "+p+"人合計","ht-cost"));
+card.append(el("p",(c.unknown?"バス運賃は要確認。":free&&r.legs.some(l=>l.kind==="bus")?"無料対象路線（2026年末までの公示に基づく）。":"")+(r.legs.some(l=>l.kind==="metro")?"メトロ現金運賃の全線範囲（1人7,000〜20,000₫）。":"")+" 所要時間は未収録・地図で確認。","ht-small"));
+const legs=el("div",undefined,"ht-legs");r.legs.forEach((l,i)=>{if(i>0)legs.append(el("p","乗り換え：駅とバス停の徒歩接続・乗り場を確認","ht-small"));legs.append(showLeg(l));});card.append(legs);target.append(card);}
+renderPrices();
+}
+function renderPrices(){
+const target=$("prices");target.replaceChildren();const km=Number($("km").value),mins=Number($("mins").value),person=Number($("people").value),bags=$("bags").value;
+if(!Number.isFinite(km)||km<0.1||km>50||!Number.isFinite(mins)||mins<1||mins>240){target.append(el("p","道路距離（0.1〜50km）と所要時間（1〜240分）を入力してください。","ht-small"));return;}
+if(today>"2026-12-31")target.append(el("p","2026年11月公表の旧料金表で計算しています。最新料金は未確認です。","ht-notice"));
+target.append(el("h3","Grab基本運賃の比較（"+person+"人）"));
+const display=(title,unit,count,desc)=>{const row=el("div",undefined,"ht-price-row");const left=el("div");left.append(el("strong",title),el("small",desc));const right=el("div",undefined,"ht-right");right.append(el("strong",money(unit*count,unit*count,1)),el("small","1人 "+money(unit*count/person,unit*count/person,1)));row.append(left,right);target.append(row);};
+if(bags==="light")display("GrabBike",fare(rates.bike,km,mins),person,person+"台・1人1台／車の時間を仮入力した参考値");
+else target.append(el("p","大型荷物あり：GrabBikeの比較を除外。","ht-small"));
+const big=person>4||(bags==="large"&&person>=3);display(big?"GrabCar 6席サービス":"GrabCar",fare(big?rates.large:rates.car,km,mins),1,"車1台で試算（実際の定員・荷物容量を要確認）");
+target.append(el("p","所要時間は入力した道路移動時間 "+mins+"分（GrabBikeの実時間・配車待ちは未確認）。","ht-small"));
+}
+for(const item of ["from","to"]){for(const id of Object.keys(nodes)){const o=el("option",name(id));o.value=id;$(item).append(o);}}
+metro.forEach((s,i)=>{const li=el("li");li.append(link(s[0]+"駅 / "+s[1],mapStop("m"+(i+1))));$("stations").append(li);});
+$("from").value="airport";$("to").value="m6";
+$("search").addEventListener("click",render);$("swap").addEventListener("click",()=>{const a=$("from").value;$("from").value=$("to").value;$("to").value=a;render();});
+for(const event of ["from","to","people","mode","bags","sort"])$(event).addEventListener("change",render);
+for(const event of ["km","mins"])$(event).addEventListener("input",renderPrices);
+$("yen").addEventListener("input",render);
+root.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>{const [a,z]=b.dataset.example.split(",");$("from").value=a;$("to").value=z;$("mode").value="all";render();}));
+render();
+})();
+</script>
+</section>
