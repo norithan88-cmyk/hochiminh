@@ -442,7 +442,7 @@ function render(){
  renderPrices();
 }
 function renderPrices(){
- const target=$("prices");target.replaceChildren();const km=Number($("km").value),mins=Number($("mins").value),person=Number($("people").value),bags=$("bags").value,valid=Number.isFinite(km)&&km>=0.1&&km<=50&&Number.isFinite(mins)&&mins>=1&&mins<=240;
+ const target=$("prices");target.replaceChildren();const km=Number($("km").value),mins=Number($("mins").value),person=Number($("people").value),bags=$("bags").value,valid=Number.isFinite(km)&&km>=0.1&&50>=km&&Number.isFinite(mins)&&mins>=1&&240>=mins;
  const quote=k=>{const n=Number($(k).value);return Number.isFinite(n)&&n>0&&n<=10000000?n:null;},cq=quote("carQuote"),bq=quote("bikeQuote");
  target.append(el("h3",tr("交通料金の比較（"+person+"人）","Fare comparison ("+person+" passengers)","So sánh giá ("+person+" người)")));
  const display=(title,unit,count,desc)=>{const row=el("div",undefined,"ht-price-row"),left=el("div"),right=el("div",undefined,"ht-right");left.append(el("strong",title),el("small",desc));right.append(el("strong",money(unit*count,unit*count,1)),el("small",tr("1人","Per person","Mỗi người")+" "+money(unit*count/person,unit*count/person,1)));row.append(left,right);target.append(row);};
