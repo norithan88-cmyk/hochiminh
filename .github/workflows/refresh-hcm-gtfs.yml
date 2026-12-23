@@ -1,0 +1,41 @@
+name: Refresh HCMC GTFS (licensed feed only)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 21 * * 0' # Monday 04:17 Vietnam time; skip until authorized source configured
+concurrency:
+  group: hcm-gtfs-refresh
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  refresh:
+    if: ${{ vars.HCMC_GTFS_REUSE_APPROVED == 'yes' && vars.HCMC_GTFS_URL != '' && vars.HCMC_GTFS_LICENSE != '' && vars.HCMC_GTFS_ATTRIBUTION != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    env:
+      HCMC_GTFS_REUSE_APPROVED: ${{ vars.HCMC_GTFS_REUSE_APPROVED }}
+      HCMC_GTFS_URL: ${{ vars.HCMC_GTFS_URL }}
+      HCMC_GTFS_LICENSE: ${{ vars.HCMC_GTFS_LICENSE }}
+      HCMC_GTFS_ATTRIBUTION: ${{ vars.HCMC_GTFS_ATTRIBUTION }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Test importer
+        run: python3 -m unittest discover -s transit/tools -p 'test_*.py'
+      - name: Validate incoming feed (keep old snapshot on failure)
+        run: python3 transit/tools/gtfs_import.py
+      - name: Publish validated snapshot only
+        run: |
+          git add transit/data/gtfs-network.json
+          if git diff --cached --quiet; then
+            echo "No update needed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update validated HCMC GTFS topology"
+          git push origin HEAD:main
